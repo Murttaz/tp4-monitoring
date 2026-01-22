@@ -1,0 +1,47 @@
+name: CI/CD Tests & Reporting
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-routine:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y npm
+          sudo npm install -g allure-commandline
+
+      - name: Run Tests
+        id: run-tests
+        continue-on-error: true 
+        run: |
+          pytest tests/ -v --alluredir=reports
+
+      - name: Generate Allure Report
+        if: always()
+        run: |
+          allure generate reports --clean -o allure-report
+
+      - name: Upload Allure Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-html
+          path: allure-report/
+          retention-days: 30
