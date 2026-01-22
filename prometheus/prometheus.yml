@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s # On met 5s pour voir les résultats plus vite en TP
+
+scrape_configs:
+  - job_name: 'test-metrics'
+    static_configs:
+      # host.docker.internal permet à Docker de voir ton PC
+      - targets: ['host.docker.internal:8000']

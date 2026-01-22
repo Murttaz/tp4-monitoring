@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"3a9053d2ba3690c6eb60acc857190f10","name":"Stress","statistic":{"failed":1,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":2}},{"uid":"3a91c0de2a04041b2e0f6f23eba83904","name":"Basics","statistic":{"failed":0,"broken":0,"skipped":0,"passed":2,"unknown":0,"total":2}}]}

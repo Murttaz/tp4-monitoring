@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","501","test_slow","tests","2026-01-22","passed","2026-01-22","TestStress","test_calculator_stress","",""
+"Ce test échoue volontairement pour le dashboard","0","test_intentional_fail","tests","2026-01-22","failed","2026-01-22","TestStress","test_calculator_stress","",""
+"","0","test_add","tests","2026-01-22","passed","2026-01-22","TestCalculator","test_calculator","",""
+"","0","test_divide","tests","2026-01-22","passed","2026-01-22","TestCalculator","test_calculator","",""
